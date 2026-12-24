@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Isogloss</title>
+<meta name="claude:search" content="Isogloss: an invented island where three thousand years of language change play out on a map. Pick a word to see what every village calls it, follow any word back to its beginning, drag the year, and hear the same lullaby sung in each village as it is slowly misheard. A language evolution simulator, a word atlas and a toy for exploring etymology.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body class="growing">
+<main>
+  <section id="stage" aria-label="Map of the island">
+    <canvas id="map" role="img" aria-label="Map of the island and its villages. Every village can also be reached through the panel."></canvas>
+    <div id="bar">
+      <div id="title"><h1>Isogloss</h1><button id="new" type="button" title="Grow another island">The island of <b id="seed"></b><span>New island</span></button></div>
+      <div id="tools">
+        <button id="wordbtn" type="button" aria-expanded="false" aria-controls="words">The word for <b>“<span id="wordname">moon</span>”</b></button>
+        <div class="seg" role="group" aria-label="What the map shows"><button type="button" data-layer="word" aria-pressed="true">Words</button><button type="button" data-layer="speech" aria-pressed="false">Speech</button></div>
+        <button id="letters" type="button" aria-pressed="false" title="Show words in phonetic letters">Phonetic</button>
+      </div>
+      <div id="words" hidden><input id="find" type="search" placeholder="Find a word" aria-label="Find a word" autocomplete="off"><div id="wordlist"></div></div>
+      <div id="legend" aria-live="polite"></div>
+    </div>
+    <div id="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button><button id="zfit" type="button" aria-label="Show the whole island">Fit</button></div>
+    <div id="lyric" hidden><p id="lwhere"></p><p id="lwords"></p><p id="leng"></p><button id="stopsong" type="button">Stop</button></div>
+  </section>
+  <section id="clock" aria-label="Time">
+    <button id="play" type="button" aria-label="Play the years"></button>
+    <output id="year" for="time">0</output>
+    <div id="track"><div id="marks"></div><input id="time" type="range" min="0" max="120" step="1" value="0" aria-label="Year"></div>
+  </section>
+  <aside id="panel" tabindex="-1" aria-label="Stories"></aside>
+</main>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

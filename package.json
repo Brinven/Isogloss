@@ -1,0 +1,12 @@
+{
+  "name": "isogloss",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An island, a lullaby, and three thousand years of sound change.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "survey": "node tools/survey.mjs"
+  }
+}
