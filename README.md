@@ -1,6 +1,8 @@
 # Isogloss
 
-Download **`isogloss.html`** and open it in a browser. It is one file: no server, no install, no internet.
+**[Play it in your browser](https://brinven.github.io/Isogloss/)**, with the sound on.
+
+Or download **`isogloss.html`** and open that. It is one file: no server, no install, no internet.
 
 ![An island divided into regions by the word each village uses for the moon, beside a lullaby translated word by word](docs/day.png)
 
@@ -25,7 +27,8 @@ An **isogloss** is the line on a map between people who say a thing one way and 
 - Switch to **Speech**, then press a village, to see how much of its talk each neighbour would catch.
 - In **The years**, press a sound change to see how far it spread. The red line is an isogloss.
 - Drag the year, or press play. Space plays, the arrow keys step, Escape backs out.
-- **New island** grows another one. Its name is its seed: `isogloss.html#grey-heron` is always the same place.
+- **New island** grows another one. Its name is its seed: [`#grey-heron`](https://brinven.github.io/Isogloss/#grey-heron) is always the same place,
+  so you can send someone a link to an island.
 
 ## What is real and what is not
 

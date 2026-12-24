@@ -4,7 +4,7 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-export async function open({ width = 1440, height = 900, hash = '', dark = false, file = path.join(import.meta.dirname, '../isogloss.html'), mobile = false } = {}) {
+export async function open({ url = '', width = 1440, height = 900, hash = '', dark = false, file = path.join(import.meta.dirname, '../isogloss.html'), mobile = false } = {}) {
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'isogloss-look-'));
   const ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--mute-audio', '--autoplay-policy=no-user-gesture-required', `--window-size=${width},${height}`, 'about:blank'], { stdio: 'ignore' });
   const pf = path.join(prof, 'DevToolsActivePort'); for (let i = 0; i < 100 && !fs.existsSync(pf); i++) await new Promise((r) => setTimeout(r, 60));
@@ -16,7 +16,7 @@ export async function open({ width = 1440, height = 900, hash = '', dark = false
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: dark ? 'dark' : 'light' }] });
-  await send('Page.navigate', { url: pathToFileURL(file).href + (hash ? '#' + hash : '') });
+  await send('Page.navigate', { url: (url || pathToFileURL(file).href) + (hash ? '#' + hash : '') });
   const js = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
   const until = async (expr, ms = 20000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await js(expr).catch(() => false)) return Date.now() - t; await new Promise((r) => setTimeout(r, 50)); } throw new Error('timed out waiting for ' + expr); };
   return {

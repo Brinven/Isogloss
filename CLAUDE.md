@@ -6,6 +6,10 @@ A Christmas present project: Claude had a free hand to build anything. See `READ
 Vanilla JS ES modules, zero dependencies, one self-contained `isogloss.html` built by `build.mjs`. No server, no port,
 no launchers. Never edit `isogloss.html` by hand: change `src/` and run `node build.mjs`.
 
+## Live page
+GitHub Pages serves `main` at https://brinven.github.io/Isogloss/, so a push to `main` goes live. `index.html` only
+forwards to `isogloss.html` and keeps the island name after the `#`. Build before pushing.
+
 ## Layout
 - `src/rng.js` seeded random streams. `src/phon.js` sounds, spelling, distance. `src/rules.js` sound changes.
 - `src/concepts.js` meanings, shifts of meaning, the three peoples and their songs. `src/island.js` terrain.
